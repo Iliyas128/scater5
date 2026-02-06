@@ -1,0 +1,80 @@
+{
+  "info": {
+    "name": "Flight API Tests (50pts)",
+    "description": "API тесты для задания: Perform API testing (Postman or other tools). Те же сценарии, что в test_api_flights.py.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://httpbin.org/status/200",
+          "protocol": "https",
+          "host": ["httpbin", "org"],
+          "path": ["status", "200"]
+        },
+        "description": "Проверка доступности API. Ожидается: 200 OK."
+      }
+    },
+    {
+      "name": "2. Search Flights (New York → London)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"origin\": \"New York\",\n  \"destination\": \"London\",\n  \"departure_date\": \"2025-12-10\",\n  \"passengers\": 1\n}"
+        },
+        "url": {
+          "raw": "https://httpbin.org/post",
+          "protocol": "https",
+          "host": ["httpbin", "org"],
+          "path": ["post"]
+        },
+        "description": "Поиск рейсов. Ожидается: 200, в body вернётся отправленный JSON."
+      }
+    },
+    {
+      "name": "3. Search Flights (Paris → Berlin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"origin\": \"Paris\",\n  \"destination\": \"Berlin\",\n  \"passengers\": 1\n}"
+        },
+        "url": {
+          "raw": "https://httpbin.org/post",
+          "protocol": "https",
+          "host": ["httpbin", "org"],
+          "path": ["post"]
+        },
+        "description": "Поиск рейсов по другому маршруту."
+      }
+    },
+    {
+      "name": "4. Get Flight Details",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://httpbin.org/get?flight_id=FL123",
+          "protocol": "https",
+          "host": ["httpbin", "org"],
+          "path": ["get"],
+          "query": [
+            { "key": "flight_id", "value": "FL123" }
+          ]
+        },
+        "description": "Получение деталей рейса по ID. Ожидается: 200, в ответе args.flight_id = FL123."
+      }
+    }
+  ]
+}

@@ -1,2 +1,7 @@
 selenium
 openpyxl
+requests
+pytest
+pytest-bdd
+pytest-html
+pytest-json-report
